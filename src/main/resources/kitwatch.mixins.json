@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "local.kitwatch.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["ControlsMixin", "ClientMixin", "ObservationMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

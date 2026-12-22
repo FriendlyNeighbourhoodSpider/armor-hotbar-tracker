@@ -1,0 +1,12 @@
+.gradle/
+build/
+run/
+*.log
+.idea/
+
+# Local releases, review materials and publishing drafts
+/dist/
+/previews/
+/modrinth/
+.env
+.env.*

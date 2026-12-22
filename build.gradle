@@ -1,0 +1,41 @@
+plugins { id 'fabric-loom' version '1.14.10' }
+group = 'local.kitwatch'
+version = '1.3.2+1.21.11'
+base { archivesName = 'armor-hotbar-tracker' }
+repositories { mavenCentral() }
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.11'
+    mappings 'net.fabricmc:yarn:1.21.11+build.4:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.18.1'
+}
+java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand version: project.version }
+}
+tasks.register('fixture', Jar) {
+    dependsOn testClasses
+    archiveClassifier = 'verification-only'
+    destinationDirectory = layout.buildDirectory.dir('verification')
+    from(sourceSets.test.output)
+}
+tasks.register('verifyClient', JavaExec) {
+    dependsOn jar, fixture
+    classpath = configurations.testRuntimeClasspath + files(tasks.jar.archiveFile, tasks.fixture.archiveFile)
+    mainClass = 'net.fabricmc.loader.impl.launch.knot.KnotClient'
+    systemProperty 'fabric.development', 'true'
+    systemProperty 'mixin.env.disableRefMap', 'true'
+    systemProperty 'mixin.debug.countInjections', 'true'
+    workingDir = layout.buildDirectory.dir('verifyClient').get().asFile
+    doFirst { workingDir.mkdirs() }
+}
+tasks.named('test') { enabled = false; dependsOn verifyClient }
+check.dependsOn verifyClient

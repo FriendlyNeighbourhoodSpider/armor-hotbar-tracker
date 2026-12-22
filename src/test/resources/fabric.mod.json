@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "kitwatch_verification",
+  "version": "1.0.0",
+  "name": "Armor & Hotbar Tracker isolated tests",
+  "environment": "client",
+  "entrypoints": { "preLaunch": ["local.kitwatch.ClientTest"] },
+  "depends": { "kitwatch": "*" }
+}

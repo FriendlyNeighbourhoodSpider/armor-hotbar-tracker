@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png -text
+# Preserve the original license notice byte for byte with the release.
+src/main/resources/Inter-OFL.txt -text -whitespace
